@@ -1,0 +1,34 @@
+/* Bandeau de consentement. « Tout refuser » et « Tout accepter » ont exactement le
+ * même style (recommandation CNIL). Couleur d'accent : --kscm-accent (réglages). */
+.kscm,.kscm-manage{--kscm-bg:#fff;--kscm-fg:#1d2327;--kscm-muted:#3c434a;--kscm-line:#c3c4c7;--kscm-btn-bg:#fff;--kscm-btn-fg:#1d2327;--kscm-btn-line:#1d2327;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none}
+.kscm--dark,.kscm-manage--dark{--kscm-bg:#1d2327;--kscm-fg:#fff;--kscm-muted:#dcdcde;--kscm-line:#50575e;--kscm-btn-bg:#1d2327;--kscm-btn-fg:#fff;--kscm-btn-line:#fff}
+.kscm *,.kscm *::before,.kscm *::after{box-sizing:border-box}
+.kscm{position:fixed;z-index:2147483000;bottom:16px;left:16px;width:min(440px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:0;padding:22px 24px 22px;background:var(--kscm-bg);color:var(--kscm-fg);border:1px solid var(--kscm-line);border-radius:10px;box-shadow:0 18px 48px -12px rgba(0,0,0,.35)}
+.kscm--right{left:auto;right:16px}
+.kscm--bar{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:0;border-width:1px 0 0;padding:18px max(16px,calc((100% - 1080px)/2))}
+.kscm[hidden],.kscm-manage[hidden],.kscm [hidden]{display:none!important}
+.kscm p{margin:0;padding:0;color:var(--kscm-muted);font-size:15px;line-height:1.55}
+.kscm .kscm__title{margin:0 0 6px;padding-right:28px;color:var(--kscm-fg);font-size:18px;font-weight:700;line-height:1.3}
+.kscm a{color:var(--kscm-fg);text-decoration:underline;text-underline-offset:3px}
+.kscm__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kscm--bar .kscm__actions{max-width:440px}
+.kscm button{font:inherit;letter-spacing:normal;text-transform:none;margin:0;box-shadow:none;cursor:pointer}
+.kscm .kscm__btn{display:block;width:100%;min-height:46px;padding:8px 14px;border:2px solid var(--kscm-btn-line);border-radius:6px;background:var(--kscm-btn-bg);color:var(--kscm-btn-fg);font-size:15px;font-weight:600;line-height:1.25;text-align:center}
+.kscm .kscm__btn:hover{background:var(--kscm-btn-line);color:var(--kscm-btn-bg)}
+.kscm .kscm__more{display:inline-block;margin-top:12px;padding:4px 0;border:0;background:none;color:var(--kscm-fg);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.kscm .kscm__close{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--kscm-fg);font-size:24px;line-height:36px;text-align:center}
+.kscm .kscm__close:hover{background:var(--kscm-line)}
+.kscm button:focus-visible,.kscm a:focus-visible,.kscm input:focus-visible,.kscm-manage:focus-visible{outline:3px solid var(--kscm-accent,#1f5fbf);outline-offset:2px}
+.kscm__choices{margin-top:12px}
+.kscm fieldset{display:grid;gap:12px;margin:0;padding:0;border:0;min-width:0}
+.kscm__sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.kscm .kscm__cat{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:0;color:var(--kscm-muted);font-size:14px;font-weight:400;line-height:1.45;cursor:pointer}
+.kscm .kscm__cat input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--kscm-accent,#1f5fbf);cursor:pointer}
+.kscm .kscm__cat b{display:block;color:var(--kscm-fg);font-weight:600}
+.kscm .kscm__save{margin-top:14px}
+.kscm-manage{position:fixed;z-index:2147482999;bottom:12px;left:12px;margin:0;padding:7px 14px;border:1px solid var(--kscm-line);border-radius:999px;background:var(--kscm-bg);color:var(--kscm-fg);font-size:13px;font-weight:600;line-height:1.3;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);cursor:pointer}
+.kscm-manage--right{left:auto;right:12px}
+.kscm-manage:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){.kscm{animation:kscm-in .35s ease-out both}@keyframes kscm-in{from{opacity:0;transform:translateY(12px)}}}
+@media (max-width:600px){.kscm,.kscm--right{left:8px;right:8px;bottom:8px;width:auto;padding:18px 16px}.kscm--bar{left:0;right:0;bottom:0}.kscm__actions{grid-template-columns:1fr}}
+@media print{.kscm,.kscm-manage{display:none!important}}
